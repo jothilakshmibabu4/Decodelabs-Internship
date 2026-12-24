@@ -1,44 +1,35 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Quotes Generator</title>
-    <style>
-        body {
-            font-family: Arial;
-            background: linear-gradient(to right, #667eea, #764ba2);
-            text-align: center;
-            padding: 100px 20px;
-            color: white;
-        }
-        .container {
-            background: white;
-            color: #333;
-            padding: 40px;
-            border-radius: 15px;
-            max-width: 500px;
-            margin: auto;
-        }
-        h1 {
-            color: #764ba2;
-        }
-        p {
-            font-size: 22px;
-        }
-        button {
-            background: #764ba2;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>✨ Daily Quotes</h1>
-        <p>{{ quote }}</p>
-        <button onclick="location.reload()">New Quote</button>
+
+<div class="container">
+    <h1>🌤 Weather App</h1>
+    <p>Check Live Weather in Your City</p>
+
+    <form method="POST">
+        <input type="text" name="city"
+               placeholder="Enter City Name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if weather %}
+    <div class="weather">
+        <h2>{{ weather.city }}</h2>
+        <h1>{{ weather.temperature }}°C</h1>
+        <p>Humidity: {{ weather.humidity }}%</p>
+        <p>{{ weather.description }}</p>
     </div>
+    {% endif %}
+
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+
+</div>
+
 </body>
 </html>
